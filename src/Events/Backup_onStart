@@ -1,0 +1,17 @@
+#!/bin/bash
+#
+# JetBackup 5 plugin event script example: runs when a backup job starts.
+#
+# Event scripts live in src/Events and are named <Event>_<method>, for example:
+#   Backup_onStart, Security_onFileRestored, Security_onBackupLocked
+# They run as root for every installed and enabled plugin.
+#
+# Arguments:
+#   $1 backup job id      $2 backup job name     $3 backup type
+#   $4 backup contains    $5 backup structure    $6 destination ids (comma separated)
+#   $7 start date         $8 log id
+#
+# Exit code: a non-zero exit code is reported as an error, with STDERR (or the last line of
+# STDOUT) as the message.
+
+exit 0

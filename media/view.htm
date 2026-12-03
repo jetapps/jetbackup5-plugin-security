@@ -1,42 +1,36 @@
-<div ng-controller="addonHelloWorld" class="controller-box">
-    <h1>{{ lang.t("Hello World") }}</h1>
-    <p>{{ lang.t("This is the hello world plugin") }}</p>
+<!--
+    JetBackup 5 security plugin - GUI view
 
-    <div ng-if="status" class="status-bar">
-        <alert-box ng-model="status"></alert-box>
+    This view is shown inside the JetBackup > Security settings form, so:
+      - do not add a <form>, a page title or a Save button: the page already has them
+      - bind every field to saveData.options.<key>; HelloWorld::setData() receives the same keys
+      - lang.t("text") translates "text" with this plugin's lang/<code>.json files,
+        so add every string used here to lang/en.json
+-->
+<div ng-controller="securityHelloWorld">
+
+    <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="helloworld_scanner_path">{{ lang.t("Scanner Binary Path") }} <span class="required">*</span></label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <input id="helloworld_scanner_path" class="form-control col-md-7 col-xs-12" required="required" type="text" ng-model="saveData.options.scanner_path" />
+            <p class="help-block">{{ lang.t("Absolute path of the command line scanner used to check backup copies of infected files.") }}</p>
+        </div>
     </div>
 
-    <fieldset class="row" >
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="x_panel">
-                <div class="x_content">
-                    <br>
-                    <form data-parsley-validate="" class="form-horizontal form-label-left" novalidate>
-                        <div class="form-group">
-                            <label class="control-label col-md-3 col-sm-3 col-xs-12" for="myfield">{{ lang.t("My Field") }} <span class="required">*</span></label>
-                            <div class="col-md-6 col-sm-6 col-xs-12">
-                                <input id="myfield" required="required" class="form-control col-md-7 col-xs-12" type="text" ng-model="saveData.options.myfield" value="saveData.options.myfield" />
-                            </div>
-                        </div>
-
-                        <div ng-controller="addonHelloWorld_Extra">
-                            ** This is from inside the extraController
-                        </div>
-
-                        <div>
-                            ** The plugin media public dir is: {{publicDir}}
-                        </div>
-                        <div class="ln_solid"></div>
-                        <div class="form-group">
-                            <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
-                                <button type="button" class="btn btn-primary" ng-click="saveChanges()" ng-disabled="saveing">{{ lang.t("Save") }}</button>
-                            </div>
-                            <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+    <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="helloworld_scanner_args">{{ lang.t("Scanner Arguments") }}</label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <input id="helloworld_scanner_args" class="form-control col-md-7 col-xs-12" type="text" ng-model="saveData.options.scanner_args" />
+            <p class="help-block">{{ lang.t("Extra arguments passed to the scanner before the file path, separated by spaces.") }}</p>
         </div>
-    </fieldset>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="helloworld_script_group">{{ lang.t("Hook Group") }}</label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <input id="helloworld_script_group" class="form-control col-md-7 col-xs-12" type="text" ng-model="saveData.options.script_group" />
+            <p class="help-block">{{ lang.t("System group allowed to run the JetBackup security hook. Leave empty if the scanner runs its hooks as root.") }}</p>
+        </div>
+    </div>
+
 </div>

@@ -1,1 +1,14 @@
 #!/bin/bash
+#
+# JetBackup 5 plugin update script (optional)
+#
+# Runs as root when the plugin is installed over an already installed copy, after the new
+# package files are in place.
+#
+# Arguments (note the order):
+#   $1 - new version (config.ini "version" of the package being installed)
+#   $2 - previously installed version
+#
+# Exit code: a non-zero exit code aborts the update; STDERR is shown as the error.
+
+exit 0

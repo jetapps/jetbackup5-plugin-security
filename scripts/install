@@ -1,1 +1,15 @@
 #!/bin/bash
+#
+# JetBackup 5 plugin install script (optional)
+#
+# Runs as root the first time the plugin is installed, after the package files are in place.
+#
+# Arguments:
+#   $1 - version being installed (config.ini "version")
+#
+# Exit code: a non-zero exit code aborts the installation; STDERR is shown as the error.
+#
+# Do not connect to the scanner here: that is done by HelloWorld::activate() when the
+# administrator selects the plugin under JetBackup > Security.
+
+exit 0

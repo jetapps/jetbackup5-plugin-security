@@ -1,1 +1,12 @@
 #!/bin/bash
+#
+# JetBackup 5 plugin uninstall script (optional)
+#
+# Arguments:
+#   $1 - installed version
+#
+# Do not rely on this script for required cleanup. Remove the scanner integration in
+# HelloWorld::deactivate(), which runs when the administrator switches the security plugin
+# off; a security plugin cannot be uninstalled while it is the selected one.
+
+exit 0

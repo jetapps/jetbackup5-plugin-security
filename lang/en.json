@@ -1,3 +1,8 @@
 {
-  "test": "Testing"
+  "Scanner Binary Path": "Scanner Binary Path",
+  "Absolute path of the command line scanner used to check backup copies of infected files.": "Absolute path of the command line scanner used to check backup copies of infected files.",
+  "Scanner Arguments": "Scanner Arguments",
+  "Extra arguments passed to the scanner before the file path, separated by spaces.": "Extra arguments passed to the scanner before the file path, separated by spaces.",
+  "Hook Group": "Hook Group",
+  "System group allowed to run the JetBackup security hook. Leave empty if the scanner runs its hooks as root.": "System group allowed to run the JetBackup security hook. Leave empty if the scanner runs its hooks as root."
 }

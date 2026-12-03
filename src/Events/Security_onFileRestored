@@ -1,0 +1,15 @@
+#!/bin/bash
+#
+# JetBackup 5 plugin event script example: runs after JetBackup restored a clean copy of an
+# infected file ("Restore Infected Action" enabled under JetBackup > Security).
+# Security_onBackupLocked receives the same arguments and runs after the backup that holds
+# the clean copy was locked ("Lock Infected Action" enabled).
+#
+# Arguments:
+#   $1 security plugin id   $2 account   $3 file path
+#   $4 backup id            $5 log id
+#
+# Exit code: a non-zero exit code is written to the security job log as an error; the job
+# continues.
+
+exit 0
